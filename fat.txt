@@ -1,0 +1,184 @@
+# DF015  Typhoon H/2018_August/camera_SD_card/Camera_SD_Card.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 5.8 GB files 12 deleted entries 0 read 1.4 MB
+    DCIM/100MEDIA/YUN00005.MP4 13 MB pieces 1 at 583
+    DCIM/100MEDIA/YUN00006.MP4 1891 MB pieces 1 at 968
+    DCIM/100MEDIA/YUN00007.MP4 1891 MB pieces 1 at 58664
+    DCIM/100MEDIA/YUN00008.MP4 1891 MB pieces 1 at 116368
+    DCIM/100MEDIA/YUN00009.MP4 75 MB pieces 1 at 174066
+# DF019  Mavic Pro/2018_June/SDCard_internal_intact/intact_sdcard_internal.001 fat32 b'MSDOS5.0' cluster 32768 card 4.0 GB FAT-used 1.5 GB files 19 deleted entries 0 read 0.7 MB
+# DF020  Mavic Pro/2018_June/SDCard_external/SDCard_External.001 fat32 b'MSDOS5.0' cluster 32768 card 16.0 GB FAT-used 2.7 GB files 13 deleted entries 0 read 2.5 MB
+    DCIM/100MEDIA/DJI_0001.MOV 2545 MB pieces 2 [(528, 768), (1298, 76900)]
+    DCIM/100MEDIA/DJI_0002.MOV 60 MB pieces 2 [(78198, 480), (78680, 1352)]
+    DCIM/100MEDIA/DJI_0003.MOV 30 MB pieces 2 [(80032, 832), (80866, 70)]
+# DF020  Mavic Pro/2018_June/SDCard_internal/SDCard_Internal_Intact.001 fat32 b'MSDOS5.0' cluster 32768 card 4.0 GB FAT-used 3.1 GB files 65 deleted entries 0 read 0.8 MB
+# DF027  Inspire 2/2018_June/SDCard_external/df027_external_microSD.001 fat32 b'MSWIN4.1' cluster 32768 card 16.0 GB FAT-used 14.1 GB files 16 deleted entries 0 read 2.4 MB
+    DCIM/100MEDIA/DJI_0001.MOV 3221 MB pieces 96 [(783, 1120), (1935, 1216), (3183, 1120), (4335, 1024), (5391, 1024), (6447, 1088)]
+    DCIM/100MEDIA/DJI_0002.MOV 580 MB pieces 18 [(102132, 1248), (103412, 992), (104436, 1024), (105492, 960), (106484, 1056), (107572, 960)]
+    DCIM/100MEDIA/DJI_0003.MOV 3139 MB pieces 94 [(120361, 1248), (121641, 960), (122633, 992), (123657, 928), (124617, 1088), (125737, 992)]
+    DCIM/100MEDIA/DJI_0004.MOV 3697 MB pieces 113 [(782, 1), (219143, 1), (219145, 1374), (220551, 1248), (221831, 960), (222823, 992)]
+    DCIM/100MEDIA/DJI_0005.MOV 3103 MB pieces 47 [(335485, 2112), (337629, 3328), (340989, 2016), (343037, 2208), (345277, 2304), (347613, 2144)]
+    MISC/THM/100/DJI_0001.MOV 100 MB pieces 95 [(1903, 32), (3151, 32), (4303, 32), (5359, 32), (6415, 32), (7535, 32)]
+    MISC/THM/100/DJI_0002.MOV 18 MB pieces 17 [(103380, 32), (104404, 32), (105460, 32), (106452, 32), (107540, 32), (108532, 32)]
+    MISC/THM/100/DJI_0003.MOV 97 MB pieces 93 [(121609, 32), (122601, 32), (123625, 32), (124585, 32), (125705, 32), (126729, 32)]
+    MISC/THM/100/DJI_0004.MOV 115 MB pieces 110 [(220519, 32), (221799, 32), (222791, 32), (223815, 32), (224807, 32), (226023, 32)]
+    MISC/THM/100/DJI_0005.MOV 48 MB pieces 46 [(337597, 32), (340957, 32), (343005, 32), (345245, 32), (347581, 32), (349757, 32)]
+# DF027  Inspire 2/2018_June/SDCard_internal/intact_sdcard_internal.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 2.7 GB files 45 deleted entries 0 read 1.2 MB
+# DF030  Typhoon Q500 4K/2018_June/SDCard_Camera/df030_camera_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 16.2 GB FAT-used 5.7 GB files 24 deleted entries 0 read 2.5 MB
+    TYPHOON Q500 4K/Video/TYPHOON-4K_Getting_Started_1080p_subEN.mp4 385 MB pieces 1 at 166
+    TYPHOON Q500 4K/Video/TYPHOON-4K_Produktvideo_1080p_subEN.mp4 926 MB pieces 1 at 11903
+    TYPHOON Q500 4K/Video/TYPHOON_Imagefilm_2160p_EN.mp4 392 MB pieces 1 at 40169
+    DCIM/100MEDIA/YUN00001.MP4 13 MB pieces 1 at 65543
+    DCIM/100MEDIA/YUN00003.MP4 137 MB pieces 1 at 65973
+    DCIM/100MEDIA/YUN00010.MP4 420 MB pieces 1 at 70495
+    DCIM/100MEDIA/YUN00011.MP4 382 MB pieces 1 at 83309
+    DCIM/100MEDIA/YUN00015.MP4 1891 MB pieces 1 at 98306
+    DCIM/100MEDIA/YUN00016.MP4 1093 MB pieces 1 at 156003
+# DF030  Typhoon Q500 4K/2018_June/SDCard_Controller/df030_controller_microSD.001 fat32 b'        ' cluster 32768 card 4.0 GB FAT-used 0.2 GB files 79 deleted entries 5 read 1.2 MB
+# DF031  H520/2018_June/SDCard_Camera/camera_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 16.0 GB FAT-used 8.8 GB files 11 deleted entries 3 read 2.3 MB
+    DCIM/100E90HD/YUN_0001.MP4 3756 MB pieces 155 [(10, 16), (27, 16), (45, 656), (717, 928), (1661, 736), (2413, 832)]
+    DCIM/100E90HD/YUN_0002.MP4 3767 MB pieces 158 [(116939, 16), (116956, 32), (116989, 32), (117029, 192), (117222, 160), (117398, 608)]
+    DCIM/100E90HD/YUN_0003.MP4 1125 MB pieces 51 [(234219, 16), (234236, 16), (234254, 64), (234335, 192), (234528, 288), (234832, 1024)]
+# DF031  H520/2018_June/SDCard_Controller/df031_controller_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 16.0 GB FAT-used 0.0 GB files 2 deleted entries 0 read 2.3 MB
+# DF033  H520/SDCard_External_Camera/camera_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 16.2 GB FAT-used 9.8 GB files 11 deleted entries 3 read 2.3 MB
+    DCIM/100E90HD/YUN_0001.MP4 3756 MB pieces 156 [(10, 16), (28, 16), (45, 800), (861, 784), (1661, 752), (2429, 816)]
+    DCIM/100E90HD/YUN_0002.MP4 3757 MB pieces 158 [(116940, 16), (116957, 48), (117006, 32), (117046, 32), (117079, 720), (117815, 768)]
+    DCIM/100E90HD/YUN_0003.MP4 2024 MB pieces 88 [(233913, 16), (233930, 48), (233979, 32), (234019, 32), (234052, 720), (234788, 784)]
+# DF033  H520/SDCard_External_Controller/df033_controller_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 16.0 GB FAT-used 0.0 GB files 2 deleted entries 0 read 2.3 MB
+# DF034  Matrice 600 Pro/2018_June/SDCard_internal_intact/df034_internal_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 5.8 GB files 85 deleted entries 0 read 1.2 MB
+# DF036  eBee/2017_December/microSD_card_internal_intact/df036_internal_intact_physical.001 fat32 b'MSDOS5.0' cluster 4096 card 4.0 GB FAT-used 0.9 GB files 38 deleted entries 13 read 4.1 MB
+# DF036  eBee/2017_December/SDCard_camera/df_036_camera_sd_card.001 fat32 b'\x00\x00\x00\x00\x00\x00\x00\x00' cluster 32768 card 31.0 GB FAT-used 14.4 GB files 1952 deleted entries 0 read 4.5 MB
+# DF036  eBee/2018_June/SD_card/df036_SD_card.001 fat32 b'\x00\x00\x00\x00\x00\x00\x00\x00' cluster 32768 card 31.0 GB FAT-used 14.4 GB files 1952 deleted entries 0 read 4.5 MB
+# DF038  Albris/2018_June/SDCard_external_physical/df038_external_SD_card.001 fat32 b'        ' cluster 32768 card 32.1 GB FAT-used 2.9 GB files 121 deleted entries 46 read 7.6 MB
+    DCIM/EX-01-03443_0457/EX-01-03443_0457_0000.mp4 4 MB pieces 1 at 32770
+    DCIM/EX-01-03443_0487/EX-01-03443_0487_0000.mp4 546 MB pieces 1 at 917509
+    ._eXom Inspection.mov 0 MB pieces 1 at 3819
+    deleted eXom Inspection.mov 105 MB 48240
+    deleted EX-01-03443_0095_0014.mp4 143 MB 5862
+    deleted EX-01-03443_0095_0023.mp4 62 MB 20938
+    deleted EX-01-03443_0095_0002.mp4 4 MB 28815
+    deleted EX-01-03443_0095_0003.mp4 19 MB 28047
+    deleted EX-01-03443_0095_0004.mp4 45 MB 24249
+    deleted EX-01-03443_0095_0008.mp4 145 MB 31765
+    deleted landing w thermal.mp4 287 MB 23901
+    deleted åAIN.MP4 1036 MB 43154
+    deleted Thermal 1.mp4 177 MB 74756
+    deleted thermal 2.mp4 50 MB 80159
+#  DF039  Albris/2017_December/microSD_card_internal/df039_micro_sdcard_internal.001 - ValueError("not FAT32/exFAT: b'\\xfe\\x10\\x00\\x00\\x00\\x11\\x00G'")
+# DF039  Albris/2017_December/SDCard_external/sdcard_external.001 fat32 b'        ' cluster 32768 card 32.1 GB FAT-used 20.1 GB files 774 deleted entries 84 read 16.6 MB
+    DCIM/EX-01-14977_0085/EX-01-14977_0085_0000.mp4 1 MB pieces 1 at 15890
+    DCIM/EX-01-14977_0088/EX-01-14977_0088_0003.mp4 36 MB pieces 1 at 28268
+    DCIM/EX-01-14977_0088/EX-01-14977_0088_0004.mp4 10 MB pieces 1 at 19583
+    DCIM/EX-01-14977_0094/EX-01-14977_0094_0001.mp4 1 MB pieces 1 at 15912
+    DCIM/EX-01-14977_0095/EX-01-14977_0095_0000.mp4 2 MB pieces 1 at 16024
+    DCIM/EX-01-14977_0099/EX-01-14977_0099_0009.mp4 227 MB pieces 1 at 465478
+    DCIM/EX-01-14977_0101/EX-01-14977_0101_0018.mp4 658 MB pieces 1 at 521535
+    DCIM/EX-01-14977_0105/EX-01-14977_0105_0001.mp4 325 MB pieces 221 [(90469, 1), (90475, 12), (90488, 25), (90514, 30), (90546, 69), (92103, 74)]
+    DCIM/EX-01-14977_0106/EX-01-14977_0106_0000.mp4 71 MB pieces 53 [(120400, 1), (120406, 74), (120481, 24), (120927, 55), (120986, 18), (121005, 56)]
+    DCIM/EX-01-14977_0111/EX-01-14977_0111_0001.mp4 5 MB pieces 1 at 491522
+    DCIM/EX-01-14977_0120/EX-01-14977_0120_0000.mp4 8 MB pieces 1 at 491666
+    DCIM/EX-01-14977_0133/EX-01-14977_0133_0000.mp4 22 MB pieces 1 at 622594
+    DCIM/EX-01-14977_0138/EX-01-14977_0138_0000.mp4 2 MB pieces 1 at 625039
+    DCIM/EX-01-14977_0138/EX-01-14977_0138_0001.mp4 33 MB pieces 1 at 625099
+    DCIM/EX-01-14977_0142/EX-01-14977_0142_0000.mp4 5 MB pieces 1 at 626118
+    DCIM/EX-01-14977_0144/EX-01-14977_0144_0000.mp4 2 MB pieces 1 at 626431
+    deleted DCIM/EX-01-14977_0068/EX-01-14977_0068_0012.mp4 7 MB 13804
+    deleted DCIM/EX-01-14977_0068/EX-01-14977_0068_0014.mp4 175 MB 40282
+#  DF042  Spreading Wings S1000+/2018_January/SDCard_controller/Controller_SD_Card.001 - ValueError("not FAT32/exFAT: b'MSWIN4.1'")
+# DF048  Mavic Air/2018_June/SDCard_internal_intact_acquisition/df048_internal_microSD.001 fat32 b'android ' cluster 32768 card 8.6 GB FAT-used 8.5 GB files 14 deleted entries 4 read 1.6 MB
+    DCIM/100MEDIA/DJI_0001.MP4 785 MB pieces 4 [(1331, 1), (1335, 10704), (12040, 10651), (22692, 2612)]
+    DCIM/100MEDIA/DJI_0002.MP4 681 MB pieces 3 [(1333, 1), (25304, 10693), (35998, 10096)]
+    DCIM/100MEDIA/DJI_0003.MP4 3760 MB pieces 12 [(12039, 1), (46095, 10727), (56823, 10662), (67486, 10652), (78139, 10626), (88766, 10678)]
+    DCIM/100MEDIA/DJI_0004.MP4 1714 MB pieces 7 [(160837, 1), (160841, 74), (160916, 10647), (171564, 10654), (182219, 10664), (192884, 10659)]
+    DCIM/100MEDIA/DJI_0005.MP4 1474 MB pieces 6 [(213162, 1), (213166, 10720), (223887, 10651), (234539, 10666), (245206, 10653), (255860, 2284)]
+# DF049  Mavic Air/2018_June/SDCard_external/df049_external_microSD.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 1.4 GB files 7 deleted entries 2 read 1.6 MB
+    DCIM/100MEDIA/DJI_0001.MP4 1362 MB pieces 13 [(1334, 1), (1338, 3753), (5092, 3728), (8821, 3729), (12551, 3730), (16282, 3732)]
+    DCIM/100MEDIA/._DJI_0001.MP4 0 MB pieces 1 at 1337
+# DF051  R1/2018_June/SD_Card_Internal/SD_Card_Internal.001 exfat  cluster 131072 card 63.9 GB FAT-used 6.3 GB files 4 deleted entries 1 read 2.6 MB
+    DCIM/10SKYDIO/F001_V01.MOV 3502 MB pieces 1 at 9
+    DCIM/10SKYDIO/F002_V01.MOV 2751 MB pieces 1 at 26747
+# DF052  R1/2018_June/SDCard_Internal/SD_Card_Internal.001 exfat  cluster 131072 card 63.9 GB FAT-used 12.6 GB files 5 deleted entries 1 read 2.7 MB
+    DCIM/10SKYDIO/F001_V01.MOV 5724 MB pieces 1 at 9
+    DCIM/10SKYDIO/F002_V01.MOV 6884 MB pieces 1 at 43755
+# DF059  Matrice 210/2018_June/SDCard_external/df059_external_sd_card.001 fat32 b'MSWIN4.1' cluster 32768 card 15.9 GB FAT-used 8.9 GB files 14 deleted entries 0 read 2.4 MB
+    DCIM/100MEDIA/DJI_0001.MOV 2235 MB pieces 134 [(784, 1312), (2128, 480), (2640, 480), (3152, 512), (3696, 480), (4208, 512)]
+    DCIM/100MEDIA/DJI_0002.MOV 275 MB pieces 17 [(73247, 2), (73250, 894), (74176, 608), (74816, 576), (75424, 576), (76032, 576)]
+    DCIM/100MEDIA/DJI_0003.MOV 4093 MB pieces 171 [(82091, 736), (82859, 960), (83851, 544), (84427, 544), (85003, 544), (85579, 576)]
+    DCIM/100MEDIA/DJI_0004.MOV 1844 MB pieces 100 [(212470, 704), (213206, 640), (213878, 512), (214422, 576), (215030, 544), (215606, 640)]
+    MISC/THM/100/DJI_0001.MOV 139 MB pieces 133 [(2096, 32), (2608, 32), (3120, 32), (3664, 32), (4176, 32), (4720, 32)]
+    MISC/THM/100/DJI_0002.MOV 15 MB pieces 15 [(74144, 32), (74784, 32), (75392, 32), (76000, 32), (76608, 32), (77216, 32)]
+    MISC/THM/100/DJI_0003.MOV 179 MB pieces 171 [(82827, 32), (83819, 32), (84395, 32), (84971, 32), (85547, 32), (86155, 32)]
+    MISC/THM/100/DJI_0004.MOV 103 MB pieces 99 [(213174, 32), (213846, 32), (214390, 32), (214998, 32), (215574, 32), (216246, 32)]
+# DF059  Matrice 210/2018_June/SDCard_internal/df059_sdcard_internal.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 2.6 GB files 23 deleted entries 0 read 1.1 MB
+# DF060  Matrice 210/2018_June/SDCard_external/SDCard_External_Physical.001 fat32 b'MSWIN4.1' cluster 32768 card 15.9 GB FAT-used 9.4 GB files 12 deleted entries 0 read 2.5 MB
+    DCIM/100MEDIA/DJI_0001.MOV 4094 MB pieces 237 [(784, 608), (1424, 480), (1936, 480), (2448, 480), (2960, 480), (3472, 512)]
+    DCIM/100MEDIA/DJI_0002.MOV 4092 MB pieces 242 [(133301, 544), (133877, 480), (134389, 512), (134933, 448), (135413, 512), (135957, 480)]
+    DCIM/100MEDIA/DJI_0003.MOV 676 MB pieces 41 [(265921, 480), (266433, 544), (267009, 512), (267553, 480), (268065, 512), (268609, 480)]
+    MISC/THM/100/DJI_0001.MOV 249 MB pieces 237 [(1392, 32), (1904, 32), (2416, 32), (2928, 32), (3440, 32), (3984, 32)]
+    MISC/THM/100/DJI_0002.MOV 254 MB pieces 242 [(133845, 32), (134357, 32), (134901, 32), (135381, 32), (135925, 32), (136437, 32)]
+    MISC/THM/100/DJI_0003.MOV 42 MB pieces 41 [(266401, 32), (266977, 32), (267521, 32), (268033, 32), (268577, 32), (269089, 32)]
+# DF060  Matrice 210/2018_June/SDCard_internal/SDCard_Internal_Intact_Physical.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 2.1 GB files 19 deleted entries 0 read 1.3 MB
+# DF061  Phantom 4 Pro V2/2018_June/SDCard_external/DF_061_DJI_Phantom_4_Pro_V2_External_SD_Card.001 fat32 b'MSWIN4.1' cluster 32768 card 16.0 GB FAT-used 15.9 GB files 16 deleted entries 0 read 2.5 MB
+    DCIM/100MEDIA/DJI_0001.MOV 4094 MB pieces 313 [(785, 608), (1425, 384), (1841, 416), (2289, 416), (2737, 352), (3121, 384)]
+    DCIM/100MEDIA/DJI_0002.MOV 1851 MB pieces 138 [(135727, 448), (136207, 448), (136687, 384), (137103, 384), (137519, 416), (137967, 416)]
+    DCIM/100MEDIA/DJI_0003.MOV 4094 MB pieces 311 [(196599, 256), (196887, 736), (197655, 352), (198039, 384), (198455, 384), (198871, 448)]
+    DCIM/100MEDIA/DJI_0004.MOV 3446 MB pieces 261 [(331475, 288), (331795, 640), (332467, 352), (332851, 384), (333267, 416), (333715, 416)]
+    DCIM/100MEDIA/DJI_0005.MOV 1235 MB pieces 95 [(444934, 256), (445222, 800), (446054, 352), (446438, 352), (446822, 384), (447238, 416)]
+    MISC/THM/100/DJI_0001.MOV 328 MB pieces 313 [(1393, 32), (1809, 32), (2257, 32), (2705, 32), (3089, 32), (3505, 32)]
+    MISC/THM/100/DJI_0002.MOV 144 MB pieces 137 [(136175, 32), (136655, 32), (137071, 32), (137487, 32), (137935, 32), (138383, 32)]
+    MISC/THM/100/DJI_0003.MOV 326 MB pieces 311 [(196855, 32), (197623, 32), (198007, 32), (198423, 32), (198839, 32), (199319, 32)]
+    MISC/THM/100/DJI_0004.MOV 272 MB pieces 260 [(331763, 32), (332435, 32), (332819, 32), (333235, 32), (333683, 32), (334131, 32)]
+    MISC/THM/100/DJI_0005.MOV 98 MB pieces 94 [(445190, 32), (446022, 32), (446406, 32), (446790, 32), (447206, 32), (447654, 32)]
+# DF062  Phantom 4 Pro V2/2018_June/SDCard_external/df062_DJI_Phantom_4_V2_external_SDcard.001 fat32 b'MSWIN4.1' cluster 32768 card 16.0 GB FAT-used 10.1 GB files 14 deleted entries 0 read 2.5 MB
+    DCIM/100MEDIA/DJI_0001.MOV 4094 MB pieces 313 [(784, 576), (1392, 384), (1808, 416), (2256, 384), (2672, 384), (3088, 384)]
+    DCIM/100MEDIA/DJI_0003.MOV 4092 MB pieces 312 [(135717, 352), (136101, 96), (136229, 832), (137093, 384), (137509, 416), (137957, 416)]
+    DCIM/100MEDIA/DJI_0004.MOV 1172 MB pieces 90 [(270579, 256), (270867, 640), (271539, 384), (271955, 384), (272371, 384), (272787, 448)]
+    MISC/THM/100/DJI_0001.MOV 326 MB pieces 311 [(1360, 32), (1776, 32), (2224, 32), (2640, 32), (3056, 32), (3472, 32)]
+    MISC/THM/100/DJI_0003.MOV 327 MB pieces 312 [(136069, 32), (136197, 32), (137061, 32), (137477, 32), (137925, 32), (138373, 32)]
+    MISC/THM/100/DJI_0004.MOV 93 MB pieces 89 [(270835, 32), (271507, 32), (271923, 32), (272339, 32), (272755, 32), (273235, 32)]
+# DF062  Phantom 4 Pro V2/2018_June/SDCard_internal_intact/df062_DJI_Phantom_Pro_V2_internal_sdcard_intact_physical.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 0.7 GB files 14 deleted entries 0 read 1.2 MB
+# DF063  Phantom 4 Pro V2/2018_June/SDCard_external/df_063_external_sd_card.001 fat32 b'MSWIN4.1' cluster 32768 card 16.0 GB FAT-used 9.6 GB files 15 deleted entries 0 read 2.5 MB
+    DCIM/100MEDIA/DJI_0001.MOV 4095 MB pieces 312 [(781, 672), (1485, 352), (1869, 384), (2285, 384), (2701, 416), (3149, 384)]
+    DCIM/100MEDIA/DJI_0002.MOV 1326 MB pieces 102 [(135718, 320), (136070, 192), (136294, 832), (137158, 384), (137574, 384), (137990, 384)]
+    DCIM/100MEDIA/DJI_0005.MOV 3412 MB pieces 257 [(179636, 256), (179924, 704), (180660, 448), (181140, 384), (181556, 448), (182036, 384)]
+    MISC/THM/100/DJI_0001.MOV 327 MB pieces 312 [(1453, 32), (1837, 32), (2253, 32), (2669, 32), (3117, 32), (3533, 32)]
+    MISC/THM/100/DJI_0002.MOV 103 MB pieces 98 [(136038, 32), (136262, 32), (137126, 32), (137542, 32), (137958, 32), (138374, 32)]
+    MISC/THM/100/DJI_0005.MOV 268 MB pieces 256 [(179892, 32), (180628, 32), (181108, 32), (181524, 32), (182004, 32), (182420, 32)]
+# DF063  Phantom 4 Pro V2/2018_June/SDCard_internal/DF_063_Internal_SD_Card_Physical_Intact.001 fat32 b'MSDOS5.0' cluster 32768 card 7.9 GB FAT-used 1.1 GB files 13 deleted entries 0 read 1.2 MB
+# DF064  R1 UGV Rover/2018_June/SDCard_Internal/DF064_PX4_microSD.001 fat32 b'        ' cluster 32768 card 7.9 GB FAT-used 0.0 GB files 5 deleted entries 0 read 1.2 MB
+# DF065  R1 UGV Rover/2018_June/SDCard_Internal/df065_PX4_microSD.001 fat32 b'        ' cluster 32768 card 7.9 GB FAT-used 0.4 GB files 37 deleted entries 0 read 1.3 MB
+# DF066  R1 UGV Rover/SDCard_Internal/DF066_PX4_microSD.001 fat32 b'        ' cluster 32768 card 7.9 GB FAT-used 0.4 GB files 29 deleted entries 0 read 1.3 MB
+# DF067  Mavic 2 Zoom/2018_September/SDCard_external_aircraft/SDCard_External_Aircraft.001 fat32 b'MSDOS5.0' cluster 4096 card 4.0 GB FAT-used 0.0 GB files 2 deleted entries 0 read 4.0 MB
+# DF067  Mavic 2 Zoom/2018_September/SDCard_external_goggles/SDCard_External_Goggles.001 fat32 b'MSDOS5.0' cluster 4096 card 4.0 GB FAT-used 0.0 GB files 2 deleted entries 1 read 4.1 MB
+# DF068  Mavic 2 Zoom/2018_September/SDCard_external_aircraft/df068_external_microSD.001 fat32 b'MSDOS5.0' cluster 16384 card 31.7 GB FAT-used 0.0 GB files 2 deleted entries 0 read 7.9 MB
+# DF068  Mavic 2 Zoom/2018_September/SDCard_external_goggles/SDCard_External_Goggles.001 fat32 b'MSDOS5.0' cluster 16384 card 31.9 GB FAT-used 0.0 GB files 2 deleted entries 1 read 8.4 MB
+# DF068  Mavic 2 Zoom/2018_September/SDCard_internal_aircraft_intact/SDCard_Internal_Aircraft_Intact.001 fat32 b'android ' cluster 32768 card 8.6 GB FAT-used 1.7 GB files 9 deleted entries 3 read 1.6 MB
+    DCIM/100MEDIA/DJI_0001.MP4 37 MB pieces 3 [(1332, 1), (1336, 5), (1354, 1121)]
+    DCIM/100MEDIA/DJI_0002.MP4 1584 MB pieces 15 [(2475, 1), (2479, 23), (2520, 3585), (6106, 3733), (9840, 3865), (13706, 3733)]
+# DF069  Mavic 2 Pro/2018_September/SDCard_external_aircraft/SDCard_External.001 fat32 b'MSDOS5.0' cluster 4096 card 4.0 GB FAT-used 0.0 GB files 3 deleted entries 0 read 4.1 MB
+# DF069  Mavic 2 Pro/2018_September/SDCard_external_goggles/Racing_Goggles_SDCard_External.001 fat32 b'MSDOS5.0' cluster 8192 card 15.8 GB FAT-used 0.0 GB files 8 deleted entries 1 read 8.2 MB
+# DF069  Mavic 2 Pro/2018_September/SDCard_internal_aircraft_intact/SDCard_Internal_Intact.001 fat32 b'android ' cluster 32768 card 8.6 GB FAT-used 3.5 GB files 15 deleted entries 3 read 1.6 MB
+    DCIM/100MEDIA/DJI_0001.MP4 10 MB pieces 3 [(1332, 1), (1336, 3), (1350, 305)]
+    DCIM/100MEDIA/DJI_0002.MP4 1514 MB pieces 15 [(1655, 1), (1659, 5), (1675, 3607), (5283, 3734), (9018, 3865), (12884, 3728)]
+    DCIM/100MEDIA/DJI_0003.MP4 346 MB pieces 4 [(47879, 1), (47891, 3598), (51490, 3730), (55221, 3233)]
+    DCIM/100MEDIA/DJI_0004.MP4 1607 MB pieces 16 [(58454, 1), (58458, 14), (58488, 3601), (62090, 3732), (65823, 3865), (69689, 3731)]
+# DF073  Falcon 8+/2018_October/SDCard_internal_aircraft/SDCard_Internal.001 fat32 b'MSDOS5.0' cluster 32768 card 15.9 GB FAT-used 3.9 GB files 331 deleted entries 0 read 7.6 MB
+# DF080  Mavic 2 Enterprise/2018_November/SDCard_external/sdcard_external.001 fat32 b'        ' cluster 32768 card 31.9 GB FAT-used 12.4 GB files 21 deleted entries 3 read 4.4 MB
+    DCIM/100MEDIA/DJI_0002.MP4 2163 MB pieces 9 [(1465, 1), (1469, 23), (1507, 10298), (11806, 10652), (22459, 11051), (33511, 10664)]
+    DCIM/100MEDIA/DJI_0003.MP4 0 MB pieces 1 at 140672
+    DCIM/100MEDIA/DJI_0004.MP4 2116 MB pieces 9 [(140674, 1), (140678, 25), (140718, 10294), (151013, 10659), (161673, 11050), (172724, 10644)]
+    DCIM/100MEDIA/DJI_0005.MP4 2882 MB pieces 24 [(1466, 1), (22458, 1), (33510, 1), (44175, 1), (54818, 1), (65848, 1)]
+    DCIM/100MEDIA/DJI_0006.MP4 2227 MB pieces 16 [(1467, 1), (88514, 1), (99540, 1), (110217, 1), (120864, 1), (131925, 1)]
+    DCIM/100MEDIA/DJI_0007.MP4 2929 MB pieces 17 [(1468, 1), (241057, 1), (252111, 1), (262755, 1), (273422, 1), (284474, 1)]
+# DF081  Mavic 2 Enterprise/2018_November/SDCard_external/sdcard_external.001 fat32 b'        ' cluster 32768 card 31.9 GB FAT-used 4.1 GB files 25 deleted entries 3 read 4.4 MB
+    DCIM/100MEDIA/DJI_0001.MP4 0 MB pieces 1 at 75008
+    DCIM/100MEDIA/DJI_0002.MP4 0 MB pieces 1 at 185088
+    DCIM/100MEDIA/DJI_0003.MP4 1928 MB pieces 8 [(185090, 1), (185094, 27), (185135, 10287), (195423, 10661), (206085, 11038), (217124, 10661)]
+    DCIM/100MEDIA/DJI_0004.MP4 2126 MB pieces 10 [(243965, 1), (243969, 25), (244008, 10287), (254296, 10663), (264960, 11053), (276014, 10625)]
+    DCIM/100MEDIA/DJI_0005.MP4 0 MB pieces 1 at 80896
+    DCIM/100MEDIA/DJI_0006.MP4 5 MB pieces 3 [(80898, 1), (80902, 26), (80942, 118)]
+    DCIM/100MEDIA/DJI_0007.MP4 0 MB pieces 1 at 1333
+# DF082  Mavic 2 Enterprise/2018_November/SDCard_external/sdcard_external.001 fat32 b'        ' cluster 32768 card 31.9 GB FAT-used 7.1 GB files 13 deleted entries 4 read 4.4 MB
+    DCIM/100MEDIA/DJI_0001.MP4 3158 MB pieces 12 [(1329, 1), (1333, 33), (1384, 10286), (11671, 10650), (22322, 11045), (33368, 10656)]
+    DCIM/100MEDIA/DJI_0002.MP4 0 MB pieces 1 at 181632
+    DCIM/100MEDIA/DJI_0003.MP4 3856 MB pieces 13 [(181634, 1), (181638, 29), (181683, 10283), (191967, 10653), (202621, 11046), (213668, 10657)]
+    DCIM/100MEDIA/DJI_0004.MP4 0 MB pieces 1 at 311552
+END
