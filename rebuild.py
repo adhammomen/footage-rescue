@@ -9,7 +9,12 @@ one that proves the most of what follows wins.
 
     python3 rebuild.py IMAGE OUTDIR
 """
-import mmap, os, struct, sys, time, json, hashlib
+import mmap, os, re, struct, sys, time, json, hashlib
+
+# Inside H.264/H.265 frames these never occur (emulation prevention). Real video clusters show at most a few
+# hundred (around length prefixes); an empty or text cluster shows thousands.
+FORBID = re.compile(rb'\x00\x00[\x00-\x02]')
+JUNK = 2000
 
 
 def geometry(m):
@@ -123,6 +128,14 @@ class Img:
 
     def off(s, c): return s.heap + (c - 2) * s.cs
 
+    def junk(s, c):
+        j = s.__dict__.setdefault('_junk', {})
+        if c not in j:
+            d = s.m[s.off(c):s.off(c) + s.cs]
+            # empty or text clusters, and clusters that begin another file (photo, clip, document)
+            j[c] = len(FORBID.findall(d)) > JUNK or d[:3] == b'\xff\xd8\xff' or d[4:8] == b'ftyp' or d[:4] in (b'RIFF', b'%PDF', b'PK\x03\x04', b'\x89PNG')
+        return j[c]
+
     # Cameras start new runs on a grid counted from the clip's first cluster. Learn it from breaks that had only one
     # possible place.
     def learn(s, start):
@@ -174,7 +187,9 @@ def rebuild(clip, start, used, reach=None):
     k = 1
     while k < clip.n:
         c = out[-1] + 1
-        v = clip.ok(k, c) if c < N and c not in used else False
+        # the index's own clusters are full of zeros: the empty-cluster test is for the video part only
+        bad = lambda pos, x: x in used or (pos < clip.moov_off // img.cs and img.junk(x))
+        v = clip.ok(k, c) if c < N and not bad(k, c) else False
         if v is not False:
             out.append(c)
             if v: proved = k
@@ -186,12 +201,14 @@ def rebuild(clip, start, used, reach=None):
         out = out[:proved + 1]
         base = out[proved]; hit = None
         for T in list(range(base + (k - proved), N)) + list(range(2, base)):
-            if T in used or clip.ok(k, T) is not True: continue
+            if bad(k, T) or clip.ok(k, T) is not True: continue
             kk, cc, seen, wall = k + 1, T + 1, 0, False
             while kk < clip.n and seen < 3:
-                if cc >= N or cc in used: wall = True; break      # the run meets another clip: a short run, fine
+                if cc >= N or bad(kk, cc): wall = True; break   # the run meets something else: a short run
                 r = clip.ok(kk, cc)
-                if r is False: break
+                if r is False:
+                    wall = seen >= 1                                       # one more proof, then the next break
+                    break
                 if r: seen += 1
                 kk += 1; cc += 1
             if seen == 3 or kk >= clip.n or wall:
@@ -204,7 +221,7 @@ def rebuild(clip, start, used, reach=None):
         for b in range(proved + 1, k + 1):
             old = range(base + 1, base + (b - proved))
             new = range(hit - (k - b), hit + 1)
-            if any(x in used for x in old) or any(x in used for x in new): continue
+            if any(bad(proved + 1 + i, x) for i, x in enumerate(old)) or any(bad(b + i, x) for i, x in enumerate(new)): continue
             if set(old) & set(new): continue
             good.append(b)
         if not good:

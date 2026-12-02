@@ -8,7 +8,7 @@ import hashlib, json, os, re, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fat
 
-VID = re.compile(r'\.(mp4|mov)$', re.I)
+VID = re.compile(r'(^|/)[^./][^/]*\.(mp4|mov)$', re.I)   # not macOS "._" side files
 
 
 class Local:
