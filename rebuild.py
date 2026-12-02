@@ -81,6 +81,42 @@ def tracks(b, a, z):
     return out
 
 
+def video_info(b, a, z):
+    """For the first H.264/H.265 track: codec, its parameter sets as an Annex-B header, and its sync samples (1-based)."""
+    for k, ta, tz in atoms(b, a, z):
+        if k != b'trak': continue
+        st = find(b, ta, tz, [b'mdia', b'minf', b'stbl'])
+        if not st: continue
+        sd = find(b, st[0], st[1], [b'stsd'])
+        if not sd: continue
+        codec = b[sd[0] + 12:sd[0] + 16].decode('latin1')
+        if codec not in ('avc1', 'hvc1', 'hev1'): continue
+        e = sd[0] + 8; es, _ = struct.unpack('>I4s', b[e:e + 8])
+        c = find(b, e + 8 + 78, e + es, [b'avcC' if codec == 'avc1' else b'hvcC'])
+        if not c: return None
+        hdr = b''; p = c[0]
+        if codec == 'avc1':
+            n = b[p + 5] & 31; p += 6
+            for _ in range(n):
+                ln = struct.unpack('>H', b[p:p + 2])[0]; hdr += b'\x00\x00\x00\x01' + b[p + 2:p + 2 + ln]; p += 2 + ln
+            n = b[p]; p += 1
+            for _ in range(n):
+                ln = struct.unpack('>H', b[p:p + 2])[0]; hdr += b'\x00\x00\x00\x01' + b[p + 2:p + 2 + ln]; p += 2 + ln
+        else:
+            p += 22; arrays = b[p]; p += 1
+            for _ in range(arrays):
+                n = struct.unpack('>H', b[p + 1:p + 3])[0]; p += 3
+                for _ in range(n):
+                    ln = struct.unpack('>H', b[p:p + 2])[0]; hdr += b'\x00\x00\x00\x01' + b[p + 2:p + 2 + ln]; p += 2 + ln
+        ss = find(b, st[0], st[1], [b'stss'])
+        sync = None
+        if ss:
+            n = struct.unpack('>I', b[ss[0] + 4:ss[0] + 8])[0]
+            sync = set(struct.unpack('>%dI' % n, b[ss[0] + 8:ss[0] + 8 + 4 * n]))
+        return codec, hdr, sync
+    return None
+
+
 def nal_ok(codec, h0, h1):
     if codec == 'avc1':
         return h0 & 0x80 == 0 and (h0 & 31) in (1, 5, 6, 7, 8, 9, 12)
@@ -104,6 +140,50 @@ class Clip:
             s.checks.setdefault(o // cs, []).append((o % cs, z, codec, nal))
         # file clusters where a frame start can actually be read
         s.tells = {k for k, L in s.checks.items() if any(r + nal + 2 <= cs for r, z, codec, nal in L)}
+        try: s.vinfo = video_info(m, moov_at + 8, moov_at + mlen)
+        except Exception: s.vinfo = None
+        if s.vinfo:
+            vs = [(o, z, nal) for o, z, kind, codec, nal in s.samples if codec == s.vinfo[0]]
+            s.vs = vs; s.vsync = [i for i in range(len(vs)) if s.vinfo[2] is None or (i + 1) in s.vinfo[2]]
+
+    def decode_errors(s, place, lo, hi):
+        """Decode the frames from the last sync frame before file offset lo to the first frame after hi, with file
+        cluster i read from card cluster place(i). Returns the decoder's error count, or None if it cannot tell."""
+        import bisect, subprocess
+        if not s.vinfo: return None
+        cs = s.img.cs; m = s.img.m; vs = s.vs
+        i0 = bisect.bisect_right([o for o, z, n in vs], lo) - 1
+        if i0 < 0: i0 = 0
+        j = bisect.bisect_right(s.vsync, i0) - 1
+        i0 = s.vsync[j] if j >= 0 else 0
+        i1 = bisect.bisect_right([o for o, z, n in vs], hi)
+        while i1 > i0 + 1 and vs[i1 - 1][0] + vs[i1 - 1][1] > hi + 2 * cs: i1 -= 1   # little past what is placed
+        def rd(o, n):
+            out = b''
+            while n > 0:
+                k, r = divmod(o, cs); c = place(k)
+                if c is None: return None
+                t = min(n, cs - r); out += m[s.img.off(c) + r:s.img.off(c) + r + t]; o += t; n -= t
+            return out
+        data = [s.vinfo[1]]; total = 0
+        for o, z, nal in vs[i0:min(i1, len(vs))]:
+            f = rd(o, z)
+            if f is None: return None
+            p = 0
+            while p + nal <= len(f):
+                ln = int.from_bytes(f[p:p + nal], 'big'); data.append(b'\x00\x00\x00\x01' + f[p + nal:p + nal + ln]); p += nal + ln
+            total += z
+            if total > 96 << 20: return None
+        # Errors the decoder reports, then how hard the picture jumps from frame to frame: misplaced data tears it.
+        W, H = 96, 54
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-threads', '1', '-err_detect', 'crccheck+bitstream+buffer+careful', '-f', 'h264' if s.vinfo[0] == 'avc1' else 'hevc', '-i', '-',
+                            '-vf', 'scale=%d:%d,format=gray' % (W, H), '-f', 'rawvideo', '-'], input=b''.join(data), capture_output=True)
+        errs = len([l for l in r.stderr.splitlines() if l.strip()])
+        f = r.stdout; n = len(f) // (W * H); jump = 0
+        for i in range(1, n):
+            a = f[(i - 1) * W * H:i * W * H]; b2 = f[i * W * H:(i + 1) * W * H]
+            jump = max(jump, sum(abs(x - y) for x, y in zip(a, b2)) / (W * H))
+        return (errs, round(jump, 1))
 
     def ok(s, k, c, strict=True):
         """Can card cluster c be file cluster k? None = nothing here to tell."""
@@ -230,6 +310,19 @@ def rebuild(clip, start, used, reach=None):
         if len(good) == 1:
             img.learn(hit - (k - good[0]) - out[0])
         b, settled = img.pick(good, lambda b: hit - (k - b) - out[0])
+        if len(good) > 1 and not settled and clip.vinfo:
+            # Let the decoder judge: the true break gives a clean picture around it.
+            errs = {}
+            for g in good:
+                lay = out + plans[g]
+                place = lambda i, lay=lay: lay[i] if i < len(lay) else (lay[-1] + i - len(lay) + 1)
+                errs[g] = clip.decode_errors(place, (proved + 1) * img.cs, (k + 1) * img.cs)
+            if None not in errs.values():
+                ranked = sorted(good, key=lambda g: errs[g])
+                a1, a2 = errs[ranked[0]], errs[ranked[1]]
+                # settled when the best has fewer errors, or as few and a clearly smoother picture
+                if a1[0] < a2[0] or a1[1] < 0.8 * a2[1]: b, settled = ranked[0], True
+                if os.environ.get('RB_TRACE'): print('      decoder at file cluster %d: %s' % (k, errs), flush=True)
         if len(good) > 1 and not settled:
             unsure += 1
             common = set.intersection(*(set(v) for v in plans.values()))
