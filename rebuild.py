@@ -15,6 +15,7 @@ import mmap, os, re, struct, sys, time, json, hashlib
 # hundred (around length prefixes); an empty or text cluster shows thousands.
 FORBID = re.compile(rb'\x00\x00[\x00-\x02]')
 JUNK = 2000
+JPEG_MARK = re.compile(rb'\xff[^\x00\xd0-\xd7\xff]')
 
 
 def geometry(m):
@@ -144,6 +145,13 @@ class Clip:
             s.checks.setdefault(o // cs, []).append((o % cs, z, codec, nal))
         # file clusters where a frame start can actually be read
         s.tells = {k for k, L in s.checks.items() if any(r + nal + 2 <= cs for r, z, codec, nal in L)}
+        # file clusters made only of video frames
+        s.allvideo = set(); iv = []
+        for o, z, kind, codec, nal in sorted(s.samples):
+            if kind != 'vide' or codec not in ('avc1', 'hvc1', 'hev1'): continue
+            if iv and o <= iv[-1][1]: iv[-1][1] = max(iv[-1][1], o + z)
+            else: iv.append([o, o + z])
+        for a, b in iv: s.allvideo.update(range((a + cs - 1) // cs, b // cs))
         try: s.vinfo = video_info(m, moov_at + 8, moov_at + mlen)
         except Exception: s.vinfo = None
         if s.vinfo:
@@ -180,14 +188,20 @@ class Clip:
             if total > 96 << 20: return None
         # Errors the decoder reports, then how hard the picture jumps from frame to frame: misplaced data tears it.
         W, H = 96, 54
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-threads', '1', '-err_detect', 'crccheck+bitstream+buffer+careful', '-f', 'h264' if s.vinfo[0] == 'avc1' else 'hevc', '-i', '-',
+        r = subprocess.run(['ffmpeg', '-v', 'verbose', '-threads', '1', '-err_detect', 'crccheck+bitstream+buffer+careful', '-f', 'h264' if s.vinfo[0] == 'avc1' else 'hevc', '-i', '-',
                             '-vf', 'scale=%d:%d,format=gray' % (W, H), '-f', 'rawvideo', '-'], input=b''.join(data), capture_output=True)
-        errs = len([l for l in r.stderr.splitlines() if l.strip()])
+        # The decoder hides most damage: it conceals the broken blocks and says so only at warning/verbose level.
+        # Count every concealed block, every corrupt frame and every reported error.
+        errs = 0
+        for l in r.stderr.decode('latin1', 'replace').splitlines():
+            mc = re.search(r'concealing (\d+) DC', l)
+            if mc: errs += int(mc.group(1)); continue
+            if re.search(r'corrupt|error|invalid', l, re.I): errs += 1
         f = r.stdout; n = len(f) // (W * H); jump = 0
         for i in range(1, n):
             a = f[(i - 1) * W * H:i * W * H]; b2 = f[i * W * H:(i + 1) * W * H]
             jump = max(jump, sum(abs(x - y) for x, y in zip(a, b2)) / (W * H))
-        return (errs, round(jump, 1))
+        return (errs, round(jump, 1), n, len(data) - 1)
 
     def ok(s, k, c, strict=True):
         """Can card cluster c be file cluster k? None = nothing here to tell."""
@@ -221,6 +235,16 @@ class Img:
             d = s.m[s.off(c):s.off(c) + s.cs]
             # empty or text clusters, and clusters that begin another file (photo, clip, document)
             j[c] = len(FORBID.findall(d)) > JUNK or d[:3] == b'\xff\xd8\xff' or d[4:8] == b'ftyp' or d[:4] in (b'RIFF', b'%PDF', b'PK\x03\x04', b'\x89PNG')
+        return j[c]
+
+    def jpeg_body(s, c):
+        """Is cluster c the middle or end of a JPEG? JPEG image data stuffs every 0xff, so it never shows a marker other
+        than a restart or its end, while video frames show one every few hundred bytes. Only a test for clusters that
+        must hold video frames: some clips carry a JPEG preview of their own (DJI Phantom 4 MOV)."""
+        j = s.__dict__.setdefault('_jb', {})
+        if c not in j:
+            d = s.m[s.off(c):s.off(c) + s.cs]; mk = JPEG_MARK.search(d)
+            j[c] = mk is None or (mk.start() >= 4096 and d[mk.start():mk.start() + 2] == b'\xff\xd9')
         return j[c]
 
     # Cameras start new runs on a grid counted from the clip's first cluster. Learn it from breaks that had only one
@@ -278,7 +302,7 @@ def rebuild(clip, start, used, reach=None):
             out.append(clip.tail[k - mk - 1]); k += 1; continue     # the mended index's own clusters are known
         c = out[-1] + 1
         # the index's own clusters are full of zeros: the empty-cluster test is for the video part only
-        bad = lambda pos, x: x in used or (pos < clip.moov_off // img.cs and img.junk(x))
+        bad = lambda pos, x: x in used or (pos < clip.moov_off // img.cs and (img.junk(x) or (pos in clip.allvideo and img.jpeg_body(x))))
         v = clip.ok(k, c) if c < N and not bad(k, c) else False
         if v is not False:
             out.append(c)
@@ -314,7 +338,9 @@ def rebuild(clip, start, used, reach=None):
                 x += 1
                 if x >= N: return None
                 if bad(proved + 1 + len(old), x):
-                    if skip and x - base < 64: continue
+                    # a card's allocator hands out the lowest free cluster: a run that meets something taken goes on
+                    # at the next free one, however far that is
+                    if skip: continue
                     return None
                 old.append(x)
             new = []; x = hit + 1
@@ -322,7 +348,7 @@ def rebuild(clip, start, used, reach=None):
                 x -= 1
                 if x < 2 or (old and x <= old[-1]) or x <= base: return None
                 if bad(k - len(new), x):
-                    if skip and hit - x < 64: continue
+                    if skip: continue
                     return None
                 new.append(x)
             return old + new[::-1]
@@ -346,15 +372,19 @@ def rebuild(clip, start, used, reach=None):
                 place = lambda i, lay=lay: lay[i] if i < len(lay) else (lay[-1] + i - len(lay) + 1)
                 errs[g] = clip.decode_errors(place, (proved + 1) * img.cs, (k + 1) * img.cs)
             if None not in errs.values():
-                ranked = sorted(good, key=lambda g: errs[g])
+                # A misplaced cluster often makes the decoder drop or repeat the damaged frame instead of reporting an
+                # error, and a repeated frame looks smooth. So: fewest errors, then most frames decoded, then smoothest.
+                ranked = sorted(good, key=lambda g: (errs[g][0], -errs[g][2], errs[g][1]))
                 a1, a2 = errs[ranked[0]], errs[ranked[1]]
-                # settled when the best has fewer errors, or as few and a clearly smoother picture
-                if a1[0] < a2[0] or a1[1] < 0.8 * a2[1]: b, settled = ranked[0], True
+                if a1[0] < a2[0] or a1[2] > a2[2] or (a1[2] == a2[2] and a1[1] < 0.8 * a2[1]): b, settled = ranked[0], True
                 if os.environ.get('RB_TRACE'): print('      decoder at file cluster %d: %s' % (k, errs), flush=True)
         if len(good) > 1 and not settled:
             unsure += 1
             common = set.intersection(*(set(v) for v in plans.values()))
             for v in plans.values(): doubt.update(set(v) - common)
+        if os.environ.get('RB_TRACE2'):
+            print('      break proved=%d k=%d hit=%d good=%s pick=%d settled=%s grid=%s' % (proved, k, hit, good, b, settled, img.grid()), flush=True)
+            for g in good: print('        plan b=%d skips %s' % (g, sorted(set(range(base + 1, hit + 1)) - set(plans[g]))), flush=True)
         out = out + plans[b]
         assert len(out) == k + 1, (len(out), k)
         breaks += 1; proved = k; k += 1
@@ -416,17 +446,25 @@ def main(path, outdir):
     # Each clip's start: an ftyp cluster whose mdat ends where its index begins. An index that read without error
     # but matches no start may have been cut by a break and read on into foreign data: mend it and look again.
     def find_starts(c):
-        c.starts = []
+        c.starts = []; loose = {}
         for hc, a in hd.items():
             b = img.m[a:a + 64]; o = 0
             while o + 8 <= 64:
                 s_, k = struct.unpack('>I4s', b[o:o + 8])
                 if k == b'mdat':
                     s2 = struct.unpack('>Q', b[o + 8:o + 16])[0] if s_ == 1 else s_
-                    if o + s2 == c.moov_off: c.starts.append(hc)
+                    e = o + s2
+                    if e == c.moov_off: c.starts.append(hc)
+                    # Some cameras (DJI Mavic 2) leave data the index does not list after the last frame: the mdat
+                    # then ends past the last frame, at the very place in its cluster where the index lies.
+                    elif 0 < e - c.moov_off <= 256 << 20 and (c.at - img.heap) % img.cs == e % img.cs:
+                        loose.setdefault(e, []).append(hc)
                     break
                 if s_ < 8: break
                 o += s_
+        if not c.starts and len(loose) == 1:
+            (e, hs), = loose.items()
+            c.starts = hs; c.moov_off = e; c.size = e + c.mlen; c.n = (c.size + img.cs - 1) // img.cs
     for i, c in enumerate(clips):
         find_starts(c)
         if not c.starts and not c.tail:
