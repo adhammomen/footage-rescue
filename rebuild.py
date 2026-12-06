@@ -406,28 +406,38 @@ def heads_after(b, a, z, cut, out):
 
 
 def mend(img, at, mlen):
-    """An index cut by a break: every run of clusters that carries on its atom structure and reads as an index."""
+    """An index cut by breaks: every chain of clusters that carries on its atom structure and reads as an index.
+    The pieces need not sit side by side (the allocator may have filled small holes with them): each next cluster
+    is found where the next atom header falls; clusters no header falls in are taken to run on unbroken up to it."""
     cs = img.cs; r = (at - img.heap) % cs; h = cs - r
-    if h >= mlen: return None
-    head = bytes(img.m[at:at + h])
-    want = []; heads_after(head + bytes(mlen - h), 8, mlen, h, want)
-    if not want: return None
-    p = want[0] - h                                   # where, inside the remainder, the next header begins
+    if h >= mlen: return []
     need = (mlen - h + cs - 1) // cs
     known = (b'stco', b'co64', b'stss', b'stsc', b'stsz', b'stts', b'ctts', b'sdtp', b'sgpd', b'sbgp', b'trak', b'udta', b'meta', b'free', b'mdia', b'minf', b'stbl', b'edts', b'tkhd', b'mdhd', b'hdlr', b'vmhd', b'smhd', b'dinf', b'stsd', b'nmhd', b'gmhd')
-    m = img.m; got = []
-    for c in range(2, img.N + 2 - need + 1):
-        q = img.off(c) + p
-        if m[q + 4:q + 8] not in known: continue
-        if p // cs > 0 and False: pass
-        tail = list(range(c, c + need))
-        buf = head + b''.join(bytes(m[img.off(x):img.off(x) + cs]) for x in tail)
-        try:
-            clip = Clip(img, at, mlen, buf=buf[:mlen], tail=tail)
-        except Exception:
-            continue
-        got.append(clip)
-        if len(got) > 20: break
+    m = img.m; first = img.cl(at)
+    chains = [(bytes(m[at:at + h]), [])]
+    done = []; seen = {}
+    while chains:
+        new = []
+        for buf, tail in chains:
+            if len(tail) >= need: done.append((buf, tail)); continue
+            want = []; heads_after(buf + bytes(mlen - len(buf)), 8, mlen, len(buf), want)
+            if not want:                                    # nothing left to test: the rest follows on the card
+                k = need - len(tail); c0 = (tail[-1] if tail else first) + 1
+                new.append((buf + bytes(m[img.off(c0):img.off(c0 + k)]), tail + list(range(c0, c0 + k)))); continue
+            k, p = divmod(want[0] - len(buf), cs)           # the header falls k clusters on, at p: those k run on unbroken
+            k = min(k, need - len(tail) - 1)
+            c0 = (tail[-1] if tail else first) + 1          # most often the index simply goes on in the next cluster
+            if tail and c0 + k < img.N + 2 and m[img.off(c0 + k) + p + 4:img.off(c0 + k) + p + 8] in known: cands = [c0]
+            else:                                           # a break: look over the whole card, once per place
+                if (k, p) not in seen:
+                    seen[k, p] = [c for c in range(2, img.N + 2 - k) if m[img.off(c + k) + p + 4:img.off(c + k) + p + 8] in known]
+                cands = [c for c in seen[k, p] if first not in range(c, c + k + 1) and not set(tail) & set(range(c, c + k + 1))]
+            new += [(buf + bytes(m[img.off(c):img.off(c + k + 1)]), tail + list(range(c, c + k + 1))) for c in cands]
+        chains = new[:64]
+    got = []
+    for buf, tail in done[:64]:
+        try: got.append(Clip(img, at, mlen, buf=buf[:mlen], tail=tail))
+        except Exception: continue
     return got
 
 
@@ -435,14 +445,6 @@ def main(path, outdir):
     t = time.time(); img = Img(path); os.makedirs(outdir, exist_ok=True)
     mv = img.moovs(); hd = img.headers()
     print('card: cluster %d, %d clusters, %d indexes, %d clip starts (%.0f s)' % (img.cs, img.N, len(mv), len(hd), time.time() - t), flush=True)
-    clips = []
-    for at, ml in mv:
-        try: c = Clip(img, at, ml)
-        except Exception as e:
-            c = mend(img, at, ml)
-            if len(c) != 1: print('  index at %d unreadable: %r (%d mends fit)' % (at, e, len(c))); continue
-            c = c[0]; print('  index at %d lies in pieces: mended with clusters %s' % (at, c.tail), flush=True)
-        c.at = at; c.mlen = ml; clips.append(c)
     # Each clip's start: an ftyp cluster whose mdat ends where its index begins. An index that read without error
     # but matches no start may have been cut by a break and read on into foreign data: mend it and look again.
     def find_starts(c):
@@ -465,6 +467,16 @@ def main(path, outdir):
         if not c.starts and len(loose) == 1:
             (e, hs), = loose.items()
             c.starts = hs; c.moov_off = e; c.size = e + c.mlen; c.n = (c.size + img.cs - 1) // img.cs
+    clips = []
+    for at, ml in mv:
+        try: c = Clip(img, at, ml)
+        except Exception as e:
+            ms = mend(img, at, ml)
+            for mc in ms: mc.at = at; mc.mlen = ml; find_starts(mc)
+            if len(ms) > 1 and sum(1 for mc in ms if mc.starts) == 1: ms = [mc for mc in ms if mc.starts]
+            if len(ms) != 1: print('  index at %d unreadable: %r (%d mends fit)' % (at, e, len(ms))); continue
+            c = ms[0]; print('  index at %d lies in pieces: mended with clusters %s' % (at, c.tail), flush=True)
+        c.at = at; c.mlen = ml; clips.append(c)
     for i, c in enumerate(clips):
         find_starts(c)
         if not c.starts and not c.tail:
